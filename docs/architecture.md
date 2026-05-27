@@ -1,13 +1,24 @@
 # Architecture
 
-PyMakegeo uses a layered design:
+PyMakegeo follows a clean migration pipeline:
 
 ```text
-legacy files  <->  legacy parser/writer  <->  canonical config/result  <->  engine
-JSON config   <->  JSON parser           <->  canonical config/result  <->  engine
-NetCDF CF     <->  NetCDF writer          <->  canonical result
+legacy/JSON files -> parsers -> MakegeoConfig -> engine -> MakegeoResult -> writers
 ```
 
-The scientific engine does not parse files. It consumes `MakegeoConfig`, reads
-terrain and land-use rasters through small adapters, resamples them to the target
-grid, applies optional surface lookup tables, and returns `MakegeoResult`.
+Modules:
+
+- `config.py`: canonical dataclasses.
+- `legacy.py`: tolerant legacy control parser and ESRI ASCII grid reader.
+- `json_config.py`: JSON parser and validator.
+- `projection.py`: pyproj-based origin conversion and CRS helpers.
+- `terrain.py` and `landuse.py`: input adapters.
+- `surface.py`: JSON/CSV surface-property lookup tables.
+- `makegeo.py`: deterministic terrain/land-use merge.
+- `writers.py`: GEO.DAT-style text writer.
+- `diagnostics.py`: listing writer.
+- `netcdf.py`: optional CF-oriented output.
+- `cli.py`: command-line interface.
+
+The engine never parses text files directly. It receives canonical objects and
+arrays, which makes the scientific behavior easier to test and extend.

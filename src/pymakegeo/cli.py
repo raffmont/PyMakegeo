@@ -1,8 +1,9 @@
-"""Command-line interface."""
+"""Command-line interface for PyMakegeo."""
 
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 from pathlib import Path
 from typing import Sequence
 
@@ -11,7 +12,7 @@ from .errors import PyMakegeoError
 from .json_config import read_json_config, validate_json_config
 from .legacy import read_legacy_config
 from .makegeo import run_makegeo
-from .netcdf import write_netcdf
+from .netcdf import require_netcdf4, write_netcdf
 from .writers import write_legacy_geo
 
 
@@ -51,13 +52,21 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             parser.error("provide a legacy config, --config JSON, or --validate JSON")
 
+        if args.netcdf:
+            config = replace(config, output_netcdf_file=Path(args.netcdf))
+
+        # Fail before writing partial legacy outputs when the user explicitly
+        # requested NetCDF but the optional dependency is unavailable.
+        if config.output_netcdf_file is not None:
+            require_netcdf4()
+
         result = run_makegeo(config)
         geo_path = write_legacy_geo(result)
         lst_path = write_listing(result)
         print(f"Wrote {geo_path}")
         print(f"Wrote {lst_path}")
-        if args.netcdf:
-            nc_path = write_netcdf(result, Path(args.netcdf))
+        if config.output_netcdf_file is not None:
+            nc_path = write_netcdf(result, config.output_netcdf_file)
             print(f"Wrote {nc_path}")
         return 0
     except PyMakegeoError as exc:

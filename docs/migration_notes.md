@@ -1,16 +1,23 @@
 # Migration notes
 
-PyMakegeo is intended for staged migration:
+PyMakegeo is a clean-room implementation. The repository must not include
+original MAKEGEO Fortran source, comments, manuals, executables, screenshots,
+example inputs, or output files unless their license clearly permits
+redistribution and the copied material is recorded.
 
-1. Represent an existing MAKEGEO case as documented legacy key/value input.
-2. Confirm that terrain and land-use rasters load correctly.
-3. Run PyMakegeo and inspect `MAKEGEO.LST` diagnostics.
-4. Convert operational workflows to JSON configuration.
-5. Enable NetCDF output for Python, GIS, and workflow integration.
+The implementation strategy is:
 
-Current limitations:
+1. Define public behavior at the file-interface level.
+2. Write independent parsers into a canonical configuration model.
+3. Keep scientific merge behavior small and testable.
+4. Write deterministic outputs that can evolve toward stricter legacy
+   compatibility.
+5. Add NetCDF CF output for modern workflows.
 
-- The initial legacy parser is not a byte-compatible parser for all historical
-  MAKEGEO control-file variants.
-- Rasters are limited to an ESRI ASCII grid subset.
-- Surface parameter values must be provided by the user as a JSON table.
+Future work:
+
+- add independently specified TERREL/PyTerrel terrain readers;
+- add independently specified CTGPROC categorical readers;
+- add categorical majority resampling and terrain interpolation options;
+- improve CF grid-mapping metadata for non-UTM projections;
+- build local comparison scripts that never redistribute upstream artifacts.

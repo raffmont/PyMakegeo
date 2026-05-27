@@ -1,15 +1,18 @@
-# Minimal PyMakegeo legacy-style control file.
-TITLE = Minimal PyMakegeo legacy example
+! Minimal clean-room MAKEGEO-style control file for PyMakegeo
+TITLE = Minimal legacy PyMakegeo run
+PMAP = UTM
+IUTMZN = 33
+UTMHEM = N
+DATUM = WGS-84
 NX = 4
 NY = 3
-DX_M = 1000
-DY_M = 1000
-ORIGIN_X_M = 0
-ORIGIN_Y_M = 0
-CRS = local
+DGRIDKM = 1.0
+XORIGKM = 0.0
+YORIGKM = 0.0
 TERRAIN_FILE = sample_terrain.asc
 LANDUSE_FILE = sample_landuse.asc
-SURFACE_TABLE_FILE = sample_landuse_table.json
-OUTPUT_GEO_FILE = output/GEO.DAT
-OUTPUT_LIST_FILE = output/MAKEGEO.LST
-WRITE_FRACTIONAL_LANDUSE = true
+LANDUSE_TABLE = sample_landuse_table.json
+OUTPUT_GEO_FILE = output/GEO_LEGACY.DAT
+OUTPUT_LIST_FILE = output/MAKEGEO_LEGACY.LST
+WRITE_FRACTIONAL_LANDUSE = T
+UNKNOWN_FUTURE_KEY = kept-for-forward-compatibility

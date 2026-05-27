@@ -1,20 +1,31 @@
 {
-  "title": "Minimal PyMakegeo NetCDF example",
-  "projection": {"name": "local", "crs": "local"},
-  "grid": {
-    "origin": {"x_m": 0, "y_m": 0},
-    "spacing": {"x_m": 1000, "y_m": 1000},
-    "shape": {"nx": 4, "ny": 3}
+  "description": "Minimal PyMakegeo NetCDF configuration using lon/lat origin",
+  "projection": {
+    "pmap": "UTM",
+    "iutmzn": 33,
+    "utmhem": "N",
+    "datum": "WGS-84"
   },
-  "input": {
+  "grid": {
+    "origin": {
+      "longitude": 10.511,
+      "latitude": 0.0
+    },
+    "dgridkm": 1.0,
+    "nx": 4,
+    "ny": 3
+  },
+  "inputs": {
     "terrain": "sample_terrain.asc",
     "landuse": "sample_landuse.asc",
-    "surface_table": "sample_landuse_table.json"
+    "landuse_table": "sample_landuse_table.json"
   },
   "output": {
-    "legacy_data": "output/GEO.DAT",
-    "legacy_list": "output/MAKEGEO.LST",
+    "geo_dat": "output/GEO_NC.DAT",
+    "list_file": "output/MAKEGEO_NC.LST",
     "netcdf": "output/geo.nc"
   },
-  "options": {"write_fractional_landuse": true}
+  "options": {
+    "write_fractional_landuse": false
+  }
 }

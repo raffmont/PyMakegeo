@@ -5,4 +5,4 @@ from .grid import GridSpec, Raster
 from .makegeo import run_makegeo
 
 __all__ = ["GridSpec", "MakegeoConfig", "MakegeoResult", "Raster", "SurfaceTable", "run_makegeo"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

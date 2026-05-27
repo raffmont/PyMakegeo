@@ -1,30 +1,31 @@
 # NetCDF CF output
 
-Optional NetCDF output is written with `pymakegeo[netcdf]` installed.
+NetCDF output is optional and requires `netCDF4`.
 
 Dimensions:
 
 - `y`
 - `x`
 
-Coordinates:
+Coordinate variables:
 
-- `x(x)`, units `m`, standard name `projection_x_coordinate`
-- `y(y)`, units `m`, standard name `projection_y_coordinate`
+- `x` in meters
+- `y` in meters
+- optional `lon(y, x)` in degrees east when CRS inversion is possible
+- optional `lat(y, x)` in degrees north when CRS inversion is possible
 
-Core variables:
+Data variables:
 
-- `terrain_elevation(y, x)`, units `m`, standard name `surface_altitude`
-- `landuse_category(y, x)`, units `1`
+- `terrain_elevation(y, x)` in meters
+- `land_use_category(y, x)` as integer classes
+- optional `surface_roughness_length(y, x)` in meters
+- optional `albedo(y, x)`
+- optional `bowen_ratio(y, x)`
+- optional `leaf_area_index(y, x)`
+- optional one-hot `land_use_fraction_<category>(y, x)` fields
 
-Optional variables are written when supplied by a surface table:
+Global attributes include `Conventions = "CF-1.8"`, `title`, `source`, `history`,
+`institution`, `references`, and a legacy compatibility note.
 
-- `albedo`
-- `bowen_ratio`
-- `roughness_length_m`
-- `soil_heat_flux_parameter`
-- `anthropogenic_heat_w_m2`
-- `leaf_area_index`
-
-Global attributes include `Conventions = CF-1.8`, title, source, history, and a
-legacy compatibility note.
+CRS metadata is stored in a `crs` grid-mapping variable. This initial release
+uses a minimal CF mapping and stores the CRS label for future refinement.

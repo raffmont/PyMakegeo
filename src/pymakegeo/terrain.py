@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .grid import GridSpec, Raster
+from .grid import Raster
 from .legacy import read_ascii_grid
 
 

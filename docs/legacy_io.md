@@ -2,33 +2,53 @@
 
 ## Control file
 
-Current compatibility: **Level 1: read-only**.
+PyMakegeo reads a tolerant key/value `MAKEGEO.INP`-style dialect. Supported
+assignment forms include:
 
-The supported legacy-style control file is a documented `KEY = VALUE` dialect
-intended to ease migration from MAKEGEO workflows without copying any upstream
-fixed-format parser. Required keys are:
+```text
+KEY = VALUE
+KEY=VALUE
+KEY: VALUE
+KEY VALUE
+```
 
-- `NX`, `NY`
-- `DX_M`, `DY_M`
+Supported logical values include `T/F`, `.TRUE./.FALSE.`, `TRUE/FALSE`, `1/0`,
+`YES/NO`, and `ON/OFF`. Comments beginning with `!`, `#`, `*`, or `//` are
+ignored; comment lines are retained in metadata.
+
+Important keys:
+
+- `TITLE`
+- `PMAP`, `IUTMZN`, `UTMHEM`, `DATUM`
+- `NX`, `NY`, `DGRIDKM` or `DX_M`/`DY_M`
+- `XORIGKM`/`YORIGKM`, `ORIGIN_X_M`/`ORIGIN_Y_M`, or lon/lat origin keys
 - `TERRAIN_FILE`
 - `LANDUSE_FILE`
+- `LANDUSE_TABLE` or `SURFACE_TABLE_FILE`
+- `OUTPUT_GEO_FILE`
+- `OUTPUT_LIST_FILE`
+- `WRITE_FRACTIONAL_LANDUSE`
 
-Optional keys include `TITLE`, `ORIGIN_X_M`, `ORIGIN_Y_M`, `CRS`,
-`SURFACE_TABLE_FILE`, `OUTPUT_GEO_FILE`, `OUTPUT_LIST_FILE`, and
-`WRITE_FRACTIONAL_LANDUSE`.
+Unknown keys are stored in `MakegeoConfig.extras` for forward compatibility.
 
-## Terrain and land-use rasters
+## Terrain and land use
 
-Current compatibility: **Level 1: read-only**.
+Implemented now:
 
-The initial reader accepts a practical ESRI ASCII grid subset with `ncols`,
-`nrows`, `xllcorner`, `yllcorner`, `cellsize`, optional `NODATA_value`, and row
-major values.
+- ESRI ASCII grid terrain with `ncols`, `nrows`, lower-left coordinate,
+  `cellsize`, and optional `NODATA_value`.
+- ESRI ASCII grid categorical land use, rounded to integer classes.
+
+Documented placeholders:
+
+- TERREL/PyTerrel-compatible terrain adapters.
+- CTGPROC-style categorical grid adapters.
+
+These placeholders are not implemented until independently described format
+specifications and synthetic tests are added.
 
 ## GEO.DAT-style output
 
-Current compatibility: **Level 2: read/write for PyMakegeo dialect**.
-
-The writer emits a deterministic, self-describing geophysical text file with grid
-metadata and fields. It is intentionally not a byte-for-byte reproduction of any
-copyrighted upstream output.
+The writer emits deterministic text beginning with `PYMAKEGEO_GEO_DAT 1`. It is
+not a byte-for-byte official MAKEGEO file. It contains domain metadata, terrain,
+land-use categories, optional surface properties, and optional fractional fields.
