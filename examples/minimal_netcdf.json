@@ -1,0 +1,20 @@
+{
+  "title": "Minimal PyMakegeo NetCDF example",
+  "projection": {"name": "local", "crs": "local"},
+  "grid": {
+    "origin": {"x_m": 0, "y_m": 0},
+    "spacing": {"x_m": 1000, "y_m": 1000},
+    "shape": {"nx": 4, "ny": 3}
+  },
+  "input": {
+    "terrain": "sample_terrain.asc",
+    "landuse": "sample_landuse.asc",
+    "surface_table": "sample_landuse_table.json"
+  },
+  "output": {
+    "legacy_data": "output/GEO.DAT",
+    "legacy_list": "output/MAKEGEO.LST",
+    "netcdf": "output/geo.nc"
+  },
+  "options": {"write_fractional_landuse": true}
+}

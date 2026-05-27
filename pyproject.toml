@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pymakegeo"
+version = "0.1.0"
+description = "Clean-room pure Python geophysical preprocessor inspired by CALPUFF MAKEGEO"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "PyMakegeo contributors"}]
+keywords = ["CALPUFF", "CALMET", "MAKEGEO", "geophysical", "NetCDF", "air-quality"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+dependencies = []
+
+[project.optional-dependencies]
+netcdf = ["netCDF4>=1.6"]
+dev = ["pytest>=7", "ruff>=0.4", "mypy>=1.8", "build>=1.0"]
+
+[project.scripts]
+pymakegeo = "pymakegeo.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pymakegeo"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+packages = ["pymakegeo"]

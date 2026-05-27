@@ -1,0 +1,15 @@
+# Minimal PyMakegeo legacy-style control file.
+TITLE = Minimal PyMakegeo legacy example
+NX = 4
+NY = 3
+DX_M = 1000
+DY_M = 1000
+ORIGIN_X_M = 0
+ORIGIN_Y_M = 0
+CRS = local
+TERRAIN_FILE = sample_terrain.asc
+LANDUSE_FILE = sample_landuse.asc
+SURFACE_TABLE_FILE = sample_landuse_table.json
+OUTPUT_GEO_FILE = output/GEO.DAT
+OUTPUT_LIST_FILE = output/MAKEGEO.LST
+WRITE_FRACTIONAL_LANDUSE = true

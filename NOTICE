@@ -1,0 +1,12 @@
+PyMakegeo is an independent clean-room Python implementation inspired by the
+role of the CALPUFF-suite MAKEGEO geophysical preprocessor.
+
+This repository does not include original CALPUFF, CALMET, MAKEGEO, TERREL,
+CTGPROC, or related Fortran source code, executables, manuals, sample data, or
+copyrighted tables. Public interface names such as MAKEGEO.INP and GEO.DAT are
+used only to preserve interoperability with existing workflows.
+
+The implementation is based on independently written specifications, public
+behavioral descriptions, synthetic examples, and user-provided configuration
+knowledge. PyMakegeo is not an official CALPUFF Modeling System distribution
+and is not endorsed by any CALPUFF distributor.
